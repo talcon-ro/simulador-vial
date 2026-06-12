@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma interactiva para estudiar y simular el examen teórico de manejo basado en el Manual de Tránsito de la Municipalidad de Merlo, Provincia de Buenos Aires.">
+  <title>Simulador Vial - Manual de Tránsito de Merlo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABECERA Y NAVEGACIÓN -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo" id="logo-home-trigger">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">
+          <h1>Merlo Vial</h1>
+          <p>Dirección de Tránsito</p>
+        </div>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu-list">
+          <li><a href="#inicio" class="nav-link active" data-target="section-inicio" id="nav-inicio">Inicio</a></li>
+          <li><a href="#temario" class="nav-link" data-target="section-temario" id="nav-temario">Temario</a></li>
+          <li><a href="#senales" class="nav-link" data-target="section-senales" id="nav-senales">Señales</a></li>
+          <li><a href="#semaforos" class="nav-link" data-target="section-semaforos" id="nav-semaforos">Semáforos</a></li>
+          <li><a href="#cuestionario" class="nav-link" data-target="section-cuestionario" id="nav-cuestionario">Cuestionario</a></li>
+          <li><a href="#examen" class="nav-link" data-target="section-examen" id="nav-examen">Examen</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle-button" aria-label="Cambiar tema de color" title="Alternar modo noche">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" id="theme-icon-svg">
+            <path d="M12 3c.132 0 .263 0 .393.007a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z"/>
+          </svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    
+    <!-- ========================================== -->
+    <!-- SECCION: INICIO -->
+    <!-- ========================================== -->
+    <section id="section-inicio" class="app-section active">
+      <div class="hero-section">
+        <div class="hero-content">
+          <span class="hero-tag">Educación Vial Responsable</span>
+          <h2>Aprobá tu examen teórico de manejo</h2>
+          <p>Preparate con todo el contenido oficial del Manual de Tránsito de la Municipalidad de Merlo (Provincia de Buenos Aires). Estudiá la teoría, conocé las señales viales oficiales de Argentina y poné a prueba tus conocimientos en nuestro simulador interactivo.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" id="start-exam-fast-btn">Comenzar Examen</button>
+            <button class="btn btn-secondary" id="go-study-fast-btn">Estudiar Temario</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESTADISTICAS LOCALES -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📖</div>
+          <div class="stat-info">
+            <h3 id="progress-read-ratio">0%</h3>
+            <p>Temario Estudiado</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🛡️</div>
+          <div class="stat-info">
+            <h3 id="best-exam-score">--</h3>
+            <p>Mejor Puntaje Examen</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-info">
+            <h3 id="best-exam-time">--</h3>
+            <p>Mejor Tiempo Registrado</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <!-- GUIA RÁPIDA -->
+        <div class="home-card">
+          <h3><span>📚</span> ¿Cómo prepararse?</h3>
+          <p>Seguí estos simples pasos para maximizar tus posibilidades de aprobar en el centro de licencias viales:</p>
+          <div class="topics-list">
+            <div class="topic-item" id="card-trigger-study">
+              <div class="topic-title">
+                <span class="topic-number">1</span>
+                <span>Repasar la teoría vial</span>
+              </div>
+              <span class="topic-badge">10 Temas</span>
+            </div>
+            <div class="topic-item" id="card-trigger-signals">
+              <div class="topic-title">
+                <span class="topic-number">2</span>
+                <span>Aprender señales de tránsito</span>
+              </div>
+              <span class="topic-badge">90 Señales</span>
+            </div>
+            <div class="topic-item" id="card-trigger-lights">
+              <div class="topic-title">
+                <span class="topic-number">3</span>
+                <span>Comprender los semáforos</span>
+              </div>
+              <span class="topic-badge">Interactivo</span>
+            </div>
+            <div class="topic-item" id="card-trigger-quiz">
+              <div class="topic-title">
+                <span class="topic-number">4</span>
+                <span>Revisar el cuestionario del manual</span>
+              </div>
+              <span class="topic-badge">95 Preguntas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MUNICIPALIDAD DE MERLO INFO -->
+        <div class="home-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3><span>🇦🇷</span> Trámites y Enlaces Útiles</h3>
+            <p>El manual complementario del señalamiento vial de Merlo establece pautas firmes. El respeto mutuo en rotondas y pasos ferroviarios salva vidas.</p>
+            
+            <div style="background-color: var(--bg-color); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--primary-color);">
+              <h4 style="font-size: 0.85rem; margin-bottom: 0.25rem; font-weight: 700;">Enlaces Oficiales:</h4>
+              <p style="font-size: 0.85rem; margin-bottom: 0.4rem;">
+                <a href="https://curso.seguridadvial.gob.ar/ansv/" target="_blank" rel="noopener" style="color: var(--primary-color); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.25rem;">
+                  <span>🚗</span> Curso de Seguridad Vial ANSV ➔
+                </a>
+              </p>
+              <p style="font-size: 0.85rem;">
+                <a href="https://licencias.serviciosmerlo.net/" target="_blank" rel="noopener" style="color: var(--primary-color); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.25rem;">
+                  <span>🏛️</span> Escuela / Licencias de Merlo ➔
+                </a>
+              </p>
+            </div>
+
+            <div style="background-color: var(--bg-color); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--yellow-road);">
+              <h4 style="font-size: 0.85rem; margin-bottom: 0.25rem; font-weight: 700;">Teléfono Útil de Emergencia</h4>
+              <p style="font-size: 0.85rem; font-weight: 600; color: var(--text-color);">Bomberos de Merlo: 480-3333</p>
+              <p style="font-size: 0.85rem; font-weight: 600; color: var(--text-color);">Hospital Municipal "Eva Perón": 483-0122 (Emerg. 107)</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-start-simulation-home" style="width: 100%;">Medir mis conocimientos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCION: TEMARIO (MODO ESTUDIO) -->
+    <!-- ========================================== -->
+    <section id="section-temario" class="app-section">
+      <div class="study-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="study-sidebar">
+          <h3>Temas de Estudio</h3>
+          <nav class="sidebar-nav" id="study-topics-sidebar-list">
+            <!-- Cargado dinámicamente -->
+          </nav>
+        </aside>
+
+        <!-- Main Study Area -->
+        <article class="study-content">
+          <div class="study-title-area">
+            <div>
+              <h2 id="study-topic-headline">Cargando Tema...</h2>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;" id="study-topic-sub">Manual de Tránsito de Merlo</p>
+            </div>
+            <button class="mark-completed-btn" id="mark-topic-completed-btn">
+              <span id="mark-completed-btn-icon">✓</span>
+              <span id="mark-completed-btn-text">Marcar como Leído</span>
+            </button>
+          </div>
+          
+          <div class="study-text" id="study-topic-text-container">
+            <!-- Contenido dinámico del manual -->
+          </div>
+
+          <div class="study-navigation">
+            <button class="btn btn-secondary" id="btn-study-prev" style="color: var(--text-color); border-color: var(--border-color);">< Anterior</button>
+            <button class="btn btn-primary" id="btn-study-next">Siguiente ></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCION: SEÑALES DE TRANSITO -->
+    <!-- ========================================== -->
+    <section id="section-senales" class="app-section">
+      <div style="margin-bottom: 2rem;">
+        <h2>Galería de Señales Viales</h2>
+        <p style="color: var(--text-muted); margin-top: 0.25rem;">Navegá por la señalización oficial utilizada en las calles de la República Argentina.</p>
+      </div>
+
+      <div class="search-filter-bar">
+        <div class="search-input-wrapper">
+          <input type="text" class="search-input" id="search-signals-input" placeholder="Buscar señal por nombre o significado...">
+        </div>
+        <div class="filter-btn-group" id="signals-filter-buttons">
+          <button class="filter-btn active" data-filter="todas">Todas</button>
+          <button class="filter-btn" data-filter="reglamentaria">Reglamentarias</button>
+          <button class="filter-btn" data-filter="prevencion">Prevención</button>
+          <button class="filter-btn" data-filter="informacion">Información</button>
+        </div>
+      </div>
+
+      <!-- Signals Grid -->
+      <div class="signals-grid" id="signals-cards-grid">
+        <!-- Renderizado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCION: SEMÁFOROS INTERACTIVOS -->
+    <!-- ========================================== -->
+    <section id="section-semaforos" class="app-section">
+      <div style="margin-bottom: 2rem;">
+        <h2>Semáforos y Equivalencias con el Agente</h2>
+        <p style="color: var(--text-muted); margin-top: 0.25rem;">Comprendé los colores del semáforo y qué ademán del agente de tránsito representa cada uno.</p>
+      </div>
+
+      <div class="semaphores-layout">
+        <!-- Simulador Vehicular y Agente -->
+        <div class="semaphore-simulator-card">
+          <h3 style="margin-bottom: 1.5rem;">Semáforo Vehicular</h3>
+          <div class="semaphore-head-container">
+            <div class="traffic-light">
+              <div class="light-housing red" id="light-vehicular-red"></div>
+              <div class="light-housing yellow" id="light-vehicular-yellow"></div>
+              <div class="light-housing green active" id="light-vehicular-green"></div>
+            </div>
+            
+            <!-- Agente Vectorial Animado Representativo -->
+            <div id="traffic-agent-illustration-box" style="width: 130px; height: 180px; display: flex; align-items: center; justify-content: center; background-color: var(--bg-color); border-radius: 12px; padding: 1rem;">
+              <!-- Se inyecta la silueta del oficial según la luz activa -->
+            </div>
+          </div>
+
+          <div class="simulation-control-group">
+            <button class="simulation-btn green-active active" data-light="green" id="btn-sim-green">
+              <span class="simulation-dot"></span>
+              <span>Luz Verde: Paso Habilitado</span>
+            </button>
+            <button class="simulation-btn yellow-active" data-light="yellow" id="btn-sim-yellow">
+              <span class="simulation-dot"></span>
+              <span>Luz Amarilla: Precaución / Detención</span>
+            </button>
+            <button class="simulation-btn red-active" data-light="red" id="btn-sim-red">
+              <span class="simulation-dot"></span>
+              <span>Luz Roja: Detención Obligatoria</span>
+            </button>
+            <button class="simulation-btn" data-light="blink-yellow" id="btn-sim-blink-yellow">
+              <span class="simulation-dot" style="background-color: var(--yellow-light); animation: flash 1s infinite;"></span>
+              <span>Luz Amarilla Intermitente</span>
+            </button>
+            <button class="simulation-btn" data-light="blink-red" id="btn-sim-blink-red">
+              <span class="simulation-dot" style="background-color: var(--red-light); animation: flash 1s infinite;"></span>
+              <span>Luz Roja Intermitente (Peligro)</span>
+            </button>
+          </div>
+
+          <div class="simulation-description-box green-border" id="vehicular-description-text-box">
+            <strong>Equivalencia Vial:</strong> Agente visto de costado. Autoriza a avanzar a peatones y conductores viales.
+          </div>
+        </div>
+
+        <!-- Semáforo Peatonal y Flechas -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <!-- Semáforo Peatonal -->
+          <div class="semaphore-simulator-card" style="padding: 1.5rem; align-items: stretch;">
+            <h3 style="margin-bottom: 1rem;">Semáforo Peatonal</h3>
+            <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1rem;">
+              <div class="pedestrian-light">
+                <div class="pedestrian-housing red active" id="light-pedestrian-red">
+                  <svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm2 19v-6h3v-2c0-1.1-.9-2-2-2h-6c-1.1 0-2 .9-2 2v2h3v6h4z"/></svg>
+                </div>
+                <div class="pedestrian-housing white" id="light-pedestrian-white">
+                  <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 7.7V13h2V9.3l1.8-.4z"/></svg>
+                </div>
+              </div>
+              <div style="flex: 1;">
+                <div class="filter-btn-group" style="margin-bottom: 1rem;">
+                  <button class="filter-btn active" id="btn-ped-red" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Peatón Rojo</button>
+                  <button class="filter-btn" id="btn-ped-white" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Peatón Blanco</button>
+                </div>
+                <p id="pedestrian-text-explanation" style="font-size: 0.9rem; font-weight: 500;">
+                  <strong>Rojo Peatonal:</strong> No debe cruzar la calzada. El peatón debe esperar en la acera.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Semáforo con Flechas de Giro -->
+          <div class="semaphore-simulator-card" style="padding: 1.5rem; align-items: stretch;">
+            <h3 style="margin-bottom: 1rem;">Flechas de Giro</h3>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+              <div class="pedestrian-light" style="flex-direction: row; width: 140px; height: 80px; gap: 10px; padding: 10px;">
+                <div class="light-housing arrow-red active" id="light-arrow-red" style="width: 55px; height: 55px; border-radius: 50%;">
+                  <svg class="arrow-mask" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#000"/></svg>
+                </div>
+                <div class="light-housing arrow-green" id="light-arrow-green" style="width: 55px; height: 55px; border-radius: 50%;">
+                  <svg class="arrow-mask" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#000"/></svg>
+                </div>
+              </div>
+              <div style="flex: 1;">
+                <div class="filter-btn-group" style="margin-bottom: 0.75rem;">
+                  <button class="filter-btn active" id="btn-arrow-red" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Flecha Roja</button>
+                  <button class="filter-btn" id="btn-arrow-green" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Flecha Verde</button>
+                </div>
+                <p id="arrow-text-explanation" style="font-size: 0.9rem; font-weight: 500;">
+                  <strong>Flecha Roja:</strong> Prohibido girar a la izquierda (o en la dirección indicada por la flecha).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCION: CUESTIONARIO COMPLETO -->
+    <!-- ========================================== -->
+    <section id="section-cuestionario" class="app-section">
+      <div style="margin-bottom: 2rem;">
+        <h2>Banco de Preguntas del Manual</h2>
+        <p style="color: var(--text-muted); margin-top: 0.25rem;">Repasá y buscá todas las preguntas teóricas del manual oficial de Merlo con sus respuestas oficiales.</p>
+      </div>
+
+      <div class="search-filter-bar">
+        <div class="search-input-wrapper">
+          <input type="text" class="search-input" id="search-questions-input" placeholder="Buscar preguntas por palabra clave (ej: rotonda, balizas, ancho)...">
+        </div>
+        <div class="filter-btn-group" id="questions-category-filter">
+          <button class="filter-btn active" data-q-cat="all">Todas</button>
+          <button class="filter-btn" data-q-cat="general">General</button>
+          <button class="filter-btn" data-q-cat="prioridades">Prioridades</button>
+          <button class="filter-btn" data-q-cat="camiones">Camiones</button>
+          <button class="filter-btn" data-q-cat="explosivos">Peligrosas</button>
+          <button class="filter-btn" data-q-cat="personas">Pasajeros</button>
+        </div>
+      </div>
+
+      <div class="cuestionario-list" id="questions-collapsible-list">
+        <!-- Renderizado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCION: EXAMEN INTERACTIVO -->
+    <!-- ========================================== -->
+    <section id="section-examen" class="app-section">
+      
+      <!-- INTRODUCCIÓN AL EXAMEN -->
+      <div id="exam-intro-screen" class="exam-intro-box">
+        <div class="exam-intro-icon">📝</div>
+        <h2>Simulador de Examen Teórico</h2>
+        <p>Poné a prueba tus conocimientos antes del examen real. La simulación consta de preguntas seleccionadas al azar cubriendo todas las categorías del manual de Merlo.</p>
+        
+        <ul class="exam-rules-list">
+          <li><strong>Preguntas:</strong> 30 preguntas de selección múltiple.</li>
+          <li><strong>Tiempo Límite:</strong> 45 minutos en total.</li>
+          <li><strong>Aprobación:</strong> Requiere al menos el <strong>70%</strong> de aciertos (21 correctas).</li>
+          <li><strong>Orden Aleatorio:</strong> El orden de preguntas y opciones se mezcla en cada intento.</li>
+          <li><strong>Navegación:</strong> Podés volver atrás para cambiar respuestas antes de entregar.</li>
+        </ul>
+
+        <div style="margin-bottom: 2rem; display: inline-block; width: 100%;">
+          <label for="exam-category-scope-select" style="font-weight: 700; display: block; margin-bottom: 0.5rem; text-align: left; font-size: 0.9rem;">Categoría de Licencia a Simular:</label>
+          <select id="exam-category-scope-select" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background-color: var(--card-bg); color: var(--text-color); font-weight: 600; font-family: inherit;">
+            <option value="particular">Particular (Motos, Autos, Camionetas)</option>
+            <option value="profesional">Profesional Completo (Carga, Inflamables, Colectivos)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="btn-start-exam-active" style="width: 100%; padding: 1rem;">Comenzar Examen Teórico</button>
+      </div>
+
+      <!-- EXAMEN EN CURSO -->
+      <div id="exam-active-screen" class="exam-active-container" style="display: none;">
+        <div class="exam-header-status">
+          <div>
+            <h3 style="font-size: 1.25rem;">Examen Teórico en Curso</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;" id="exam-category-indicator-text">Categoría: Particular</p>
+          </div>
+          <div class="exam-timer" id="exam-timer-display" title="Tiempo empleado">
+            ⏱ <span>45:00</span>
+          </div>
+        </div>
+
+        <div class="exam-progress-bar-container">
+          <div class="exam-progress-bar-fill" id="exam-progress-bar-indicator"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-box-card">
+          <div class="question-meta" id="exam-question-number-meta">Pregunta 1 de 30</div>
+          <div class="question-text-content" id="exam-question-text-paragraph">¿Pregunta?</div>
+          
+          <div class="options-list-container" id="exam-options-buttons-list">
+            <!-- Cargadas dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Navigation buttons -->
+        <div class="exam-nav-footer">
+          <button class="btn btn-secondary" id="btn-exam-prev-question" style="color: var(--text-color); border-color: var(--border-color);">Anterior</button>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-secondary" id="btn-exam-finish-early" style="background-color: rgba(204, 0, 0, 0.1); color: var(--red-light); border: 1px solid rgba(204, 0, 0, 0.2);">Entregar Examen</button>
+            <button class="btn btn-primary" id="btn-exam-next-question">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCION: RESULTADOS DEL EXAMEN -->
+    <!-- ========================================== -->
+    <section id="section-resultados" class="app-section">
+      <div class="results-container">
+        <div class="result-card-header">
+          <span class="hero-tag" id="results-meta-category">Examen Particular</span>
+          <h2 class="result-status-title aprobado" id="result-text-status">¡EXAMEN APROBADO!</h2>
+          <p style="color: var(--text-muted); font-size: 1.05rem;" id="result-status-subheading">Cumpliste con el puntaje reglamentario de educación vial.</p>
+
+          <!-- Medal Area -->
+          <div class="medal-visual-area">
+            <div class="medal-icon-graphic" id="result-medal-graphic-container">
+              <!-- SVG de la medalla inyectado por JS -->
+            </div>
+            <div class="medal-name-badge oro" id="result-medal-label-badge">Oro</div>
+          </div>
+
+          <!-- Score statistics grid -->
+          <div class="score-details-row">
+            <div class="score-stat-box">
+              <h4 id="result-stat-percentage">93%</h4>
+              <p>Puntaje obtenido</p>
+            </div>
+            <div class="score-stat-box">
+              <h4 id="result-stat-correct-count">28/30</h4>
+              <p>Respuestas Correctas</p>
+            </div>
+            <div class="score-stat-box">
+              <h4 id="result-stat-time">12:35</h4>
+              <p>Tiempo Empleado</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+            <button class="btn btn-primary" id="btn-restart-exam-new">Volver a Intentar</button>
+            <button class="btn btn-secondary" id="btn-go-home-after-exam" style="color: var(--text-color); border-color: var(--border-color);">Ir al Inicio</button>
+          </div>
+        </div>
+
+        <!-- Detalle de Corrección -->
+        <h3 class="revision-title">Revisión Detallada del Examen</h3>
+        <div id="exam-revision-cards-list">
+          <!-- Tarjetas de revisión renderizadas por JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL DE SEÑAL DETALLADA -->
+  <!-- ========================================== -->
+  <div class="modal-overlay" id="signal-detail-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="btn-close-modal-detail" aria-label="Cerrar modal">✕</button>
+      <div class="modal-svg-large" id="modal-signal-svg-display">
+        <!-- SVG inyectado -->
+      </div>
+      <span class="signal-category-badge reglamentaria" id="modal-signal-badge-category">Reglamentaria</span>
+      <h3 class="modal-title" id="modal-signal-title">Cargando...</h3>
+      <p class="modal-meaning-text" id="modal-signal-meaning">Significado detallado de la señal.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Dirección de Tránsito y Licencias viales</h3>
+        <p>Municipalidad de Merlo. Provincia de Buenos Aires, Argentina.</p>
+        <div style="margin-top: 0.75rem; display: flex; gap: 1rem; font-size: 0.8rem;">
+          <a href="https://curso.seguridadvial.gob.ar/ansv/" target="_blank" rel="noopener" style="color: var(--yellow-road); text-decoration: none;">Curso ANSV Nacional</a>
+          <a href="https://licencias.serviciosmerlo.net/" target="_blank" rel="noopener" style="color: var(--yellow-road); text-decoration: none;">Licencias Merlo</a>
+        </div>
+      </div>
+      <div class="footer-credits">
+        <p>Desarrollado de acuerdo con las normativas locales de seguridad vial.</p>
+        <p>© 2026. Todos los derechos reservados. <a href="#inicio" id="footer-home-link">Merlo Vial</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ARCHIVOS DE CODIGO JAVASCRIPT -->
+  <script src="questions.js"></script>
+  <script src="signals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
